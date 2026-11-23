@@ -1,0 +1,24 @@
+.status[b-a5e5lgu96k] { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; font-size: 1.2rem; }
+
+.reset[b-a5e5lgu96k] { padding: 0.4rem 0.9rem; border-radius: 6px; border: 1px solid #333; background: #fff; cursor: pointer; }
+
+.layout[b-a5e5lgu96k] { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+
+.board[b-a5e5lgu96k] { display: flex; gap: 6px; background: #1d4ed8; padding: 10px; border-radius: 12px; }
+
+.column[b-a5e5lgu96k] { display: flex; flex-direction: column; gap: 6px; background: transparent; border: 3px solid transparent; border-radius: 8px; padding: 2px; cursor: pointer; }
+.column:hover:not(:disabled)[b-a5e5lgu96k] { background: rgba(255, 255, 255, 0.15); }
+.column:focus-visible[b-a5e5lgu96k] { outline: 3px solid #facc15; outline-offset: 2px; }
+.column:disabled[b-a5e5lgu96k] { cursor: not-allowed; }
+
+.cell[b-a5e5lgu96k], .dot[b-a5e5lgu96k] { display: inline-block; border-radius: 50%; background: #fff; }
+.cell[b-a5e5lgu96k] { width: 52px; height: 52px; border: 2px solid #1e3a8a; }
+.dot[b-a5e5lgu96k] { width: 16px; height: 16px; margin-right: 6px; vertical-align: middle; border: 1px solid #333; }
+
+.player1[b-a5e5lgu96k] { background: #dc2626; }
+.player2[b-a5e5lgu96k] { background: #facc15; background-image: radial-gradient(circle, #111 18%, transparent 20%); }
+
+.history[b-a5e5lgu96k] { min-width: 220px; max-height: 400px; overflow-y: auto; }
+.history ol[b-a5e5lgu96k] { padding-left: 1.4rem; }
+
+@media (max-width: 480px) { .cell[b-a5e5lgu96k] { width: 36px; height: 36px; } }

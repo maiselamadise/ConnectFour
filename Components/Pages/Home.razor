@@ -1,0 +1,152 @@
+﻿@page "/"
+@using System
+@using System.Collections.Generic
+@rendermode InteractiveServer
+
+<PageTitle>Connect Four</PageTitle>
+
+<h1>Connect Four</h1>
+
+<div class="status" role="status" aria-live="polite">
+    @if (winner != 0)
+    {
+        <strong>Player @winner wins! 🎉</strong>
+    }
+    else if (IsDraw)
+    {
+        <strong>It's a draw!</strong>
+    }
+    else
+    {
+        <span>Player @currentPlayer's turn</span>
+    }
+    <button class="reset" @onclick="NewGame">New game</button>
+</div>
+
+<div class="layout">
+    <div class="board" role="group" aria-label="Game board. Choose a column to drop a piece.">
+        @for (int col = 0; col < Columns; col++)
+        {
+            int c = col;
+            <button class="column" @onclick="() => Play(c)" disabled="@(IsOver || IsColumnFull(c))"
+                    aria-label="@ColumnLabel(c)">
+                @for (int row = 0; row < Rows; row++)
+                {
+                    <span class="@CellClass(row, c)" aria-hidden="true"></span>
+                }
+            </button>
+        }
+    </div>
+
+    <aside class="history" aria-labelledby="history-heading">
+        <h2 id="history-heading">Move history</h2>
+        @if (moves.Count == 0)
+        {
+            <p>No moves yet.</p>
+        }
+        else
+        {
+            <ol>
+                @foreach (var move in moves)
+                {
+                    <li>
+                        <span class="@DotClass(move.Player)" aria-hidden="true"></span>
+                        Player @move.Player: column @(move.Column + 1),
+                        row @(Rows - move.Row)
+                    </li>
+                }
+            </ol>
+        }
+    </aside>
+</div>
+
+@code {
+    private const int Rows = 6;
+    private const int Columns = 7;
+    private readonly int[,] cells = new int[Rows, Columns];
+    private readonly List<(int Player, int Column, int Row)> moves = new();
+    private int currentPlayer = 1;
+    private int winner;
+
+    private bool IsDraw => moves.Count == Rows * Columns && winner == 0;
+    private bool IsOver => winner != 0 || IsDraw;
+
+    private bool IsColumnFull(int column) => cells[0, column] != 0;
+
+    private string ColumnLabel(int column) =>
+        $"Column {column + 1}{(IsColumnFull(column) ? ", full" : string.Empty)}";
+
+    private string CellClass(int row, int column) => $"cell player{cells[row, column]}";
+
+    private static string DotClass(int player) => $"dot player{player}";
+
+    private void Play(int column)
+    {
+        if (IsOver || IsColumnFull(column))
+        {
+            return;
+        }
+
+        var row = Rows - 1;
+        while (row >= 0 && cells[row, column] != 0)
+        {
+            row--;
+        }
+
+        cells[row, column] = currentPlayer;
+        moves.Add((currentPlayer, column, row));
+
+        if (HasWon(row, column))
+        {
+            winner = currentPlayer;
+        }
+        else
+        {
+            currentPlayer = currentPlayer == 1 ? 2 : 1;
+        }
+    }
+
+    private bool HasWon(int row, int column)
+    {
+        int[,] directions = { { 0, 1 }, { 1, 0 }, { 1, 1 }, { 1, -1 } };
+        for (var i = 0; i < directions.GetLength(0); i++)
+        {
+            var rowStep = directions[i, 0];
+            var columnStep = directions[i, 1];
+            var count = 1 + CountDirection(row, column, rowStep, columnStep)
+                          + CountDirection(row, column, -rowStep, -columnStep);
+            if (count >= 4)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private int CountDirection(int row, int column, int rowStep, int columnStep)
+    {
+        var player = cells[row, column];
+        var count = 0;
+        var nextRow = row + rowStep;
+        var nextColumn = column + columnStep;
+
+        while (nextRow >= 0 && nextRow < Rows && nextColumn >= 0 && nextColumn < Columns &&
+               cells[nextRow, nextColumn] == player)
+        {
+            count++;
+            nextRow += rowStep;
+            nextColumn += columnStep;
+        }
+
+        return count;
+    }
+
+    private void NewGame()
+    {
+        Array.Clear(cells, 0, cells.Length);
+        moves.Clear();
+        currentPlayer = 1;
+        winner = 0;
+    }
+}
