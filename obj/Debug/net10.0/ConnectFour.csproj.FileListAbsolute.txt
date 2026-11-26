@@ -84,3 +84,4 @@
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/ConnectFour.pdb
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/ConnectFour.genruntimeconfig.cache
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/ref/ConnectFour.dll
+/Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/ConnectFour.sourcelink.json
