@@ -24,7 +24,6 @@
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/scopedcss/Components/Pages/Home.razor.rz.scp.css
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/scopedcss/bundle/ConnectFour.styles.css
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/scopedcss/projectbundle/ConnectFour.bundle.scp.css
-/Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/qi7cxb8na1-{0}-khy4lop6wu-khy4lop6wu.gz
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/6sjlrnhpec-{0}-bqjiyaj88i-bqjiyaj88i.gz
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/hf3yuy2n15-{0}-c2jlpeoesf-c2jlpeoesf.gz
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/y183d32dj3-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -72,8 +71,6 @@
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/6c2w37mbjq-{0}-abdmv1u4y3-abdmv1u4y3.gz
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/38grwflvg6-{0}-xmryko9e6j-xmryko9e6j.gz
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/fecu9w6d36-{0}-7d17r9czpp-7d17r9czpp.gz
-/Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/8t7ubqbmk6-{0}-td7s7c6ie7-td7s7c6ie7.gz
-/Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/qps0edvuu1-{0}-td7s7c6ie7-td7s7c6ie7.gz
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/staticwebassets.build.json
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/staticwebassets.build.json.cache
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/staticwebassets.development.json
@@ -85,3 +82,6 @@
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/ConnectFour.genruntimeconfig.cache
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/ref/ConnectFour.dll
 /Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/ConnectFour.sourcelink.json
+/Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/qi7cxb8na1-{0}-szqwvsqa24-szqwvsqa24.gz
+/Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/8t7ubqbmk6-{0}-5ukkisscix-5ukkisscix.gz
+/Users/manhlamadise/Desktop/ConnectFour/obj/Debug/net10.0/compressed/qps0edvuu1-{0}-5ukkisscix-5ukkisscix.gz
